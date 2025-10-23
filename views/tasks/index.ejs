@@ -1,0 +1,9 @@
+<%- include('../partials/nav.ejs')  %>
+<h1>All Tasks</h1>
+<ul>
+    <% tasks.forEach(task => { %>
+        <li><a href="#"><%= task.title %></a> <span><%= task.completed %></span></li>
+    <% }) %>
+</ul>
+</body>
+</html>
