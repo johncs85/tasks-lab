@@ -1,15 +1,28 @@
 <%- include('../partials/nav.ejs') %>
-<a href="/tasks/<%= task._id %>">&lAarr; Back </a>
-<h1>Edit <%= task.title %></h1>
+<main class="page page--task-edit">
+  <header class="page__header">
+    <a class="link link--back" href="/tasks/<%= task._id %>">&lAarr; Back</a>
+    <h1 class="page__title">Edit <%= task.title %></h1>
+  </header>
 
-<form action="/tasks/<%= task._id %>?_method=PUT" method="post">
-    <label for="title">Title: </label>
-    <input type="text" name="title" id="title" value="<%= task.title %>" placeholder="Walk the dog">
+  <section class="form-section">
+    <form class="form-card" action="/tasks/<%= task._id %>?_method=PUT" method="post">
+      <div class="form-row">
+        <label class="form-label" for="title">Title</label>
+        <input class="form-input" type="text" name="title" id="title" value="<%= task.title %>" placeholder="Walk the dog" required>
+      </div>
 
-    <label for="completed">Completed</label>
-    <input type="checkbox" name="completed" id="completed" <%= task.completed ? "checked" : "" %>>
-    
-    <button type="submit">Submit task</button>
-</form>
+      <div class="form-row form-row--inline">
+        <label class="form-label" for="completed">Completed</label>
+        <input class="form-checkbox" type="checkbox" name="completed" id="completed" <%= task.completed ? "checked" : "" %> >
+      </div>
+
+      <div class="form-row">
+        <button class="btn btn--primary" type="submit">Submit task</button>
+      </div>
+    </form>
+  </section>
+</main>
+
 </body>
 </html>

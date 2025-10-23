@@ -1,15 +1,30 @@
 <%- include('../partials/nav.ejs') %>
-<a href="/">&lAarr; Back home</a>
+<main class="page page--task">
+  <header class="page__header">
+    <a class="link link--back" href="/">&lAarr; Back Home</a>
+    <h1 class="page__title">Task</h1>
+  </header>
 
-    <h1>Task</h1>
-    <p><%= task.title %> <span><%= task.completed ? "Completed" : "Incomplete" %> </span></p>
+  <section class="task-detail">
+    <div class="task-detail__card">
+      <p class="task-detail__title">
+        <strong><%= task.title %></strong>
+        <span class="badge <%= task.completed ? 'badge--success' : 'badge--danger' %>">
+          <%= task.completed ? "Completed" : "Incomplete" %>
+        </span>
+      </p>
 
-    <div class="actions">
-        <a href="/tasks/<%= task._id %>/edit">Edit</a>
-        <form action="/tasks/<%= task._id %>?_method=DELETE" method="post">
-            <button type="submit">Delete <%= task.title %></button>
+      <div class="task-actions">
+        <a class="btn btn--muted" href="/tasks/<%= task._id %>/edit">Edit</a>
+
+        <form class="form-inline" action="/tasks/<%= task._id %>?_method=DELETE" method="post">
+          <button class="btn btn--danger" type="submit">Delete</button>
         </form>
+      </div>
     </div>
+  </section>
+</main>
+
     </body>
 
     </html>

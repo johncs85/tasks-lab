@@ -1,9 +1,29 @@
-<%- include('../partials/nav.ejs')  %>
-<h1>All Tasks</h1>
-<ul>
-    <% tasks.forEach(task => { %>
-        <li><a href="/tasks/<%= task._id %>"><%= task.title %></a> <span><%= task.completed ? "Completed" : "Incomplete" %></span></li>
-    <% }) %>
-</ul>
+<%- include('../partials/nav.ejs') %>
+   <main class="page page--tasks">
+  <header class="page__header">
+    <a class="link link--back" href="/">&lAarr; Back home</a>
+    <div class="page__title-wrap">
+      <h1 class="page__title">All Tasks</h1>
+      <a class="btn btn--primary btn--create" href="/tasks/new">Create new Task</a>
+    </div>
+  </header>
+
+  <section class="task-list-wrapper">
+    <ul class="task-list">
+      <% tasks.forEach((task) => { %>
+        <li class="task-list__item">
+          <a class="task-list__link" href="/tasks/<%= task._id %>">
+            <span class="task-list__title"><%= task.title %></span>
+          </a>
+          <span class="badge <%= task.completed ? 'badge--success' : 'badge--danger' %>">
+            <%= task.completed ? "Completed" : "Incomplete" %>
+          </span>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+</main>
+
 </body>
+
 </html>
