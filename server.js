@@ -60,6 +60,24 @@ app.get('/tasks/:taskId', async (req, res) => {
     res.render('tasks/show.ejs', { task: foundTask})
 })
 
+// GET: /tasks/:tasksId/edit
+app.get('/tasks/:taskId/edit', async (req, res) => {
+    const foundTask = await Task.findById(req.params.taskId)
+    console.log('Editing Task: ', foundTask)
+    res.render('tasks/edit.ejs', { task: foundTask })
+})
+
+// PUT: /tasks/:taskId
+app.put('/tasks/:taskId', async (req, res) => {
+    if(req.body.completed === 'on') {
+        req.body.completed = true
+    } else {
+        req.body.completed = false
+    }
+    await Task.findByIdAndUpdate(req.params.taskId, req.body)
+    res.redirect('/')
+})
+
  // Connect port
 app.listen(3000, () => {
     console.log('server is running at Port 3000')
