@@ -1,0 +1,12 @@
+<%- include('../partials/nav.ejs') %>
+
+    <h1>Task</h1>
+    <p><%= task.title %> <span><%= task.completed ? "Completed" : "Incomplete" %> </span></p>
+
+    <div class="actions">
+        <a href="/">&lAarr; Back home</a> |
+        <a href="/tasks/<%= task._id %>/edit">Edit</a>
+    </div>
+    </body>
+
+    </html>
