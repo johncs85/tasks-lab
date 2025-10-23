@@ -78,6 +78,12 @@ app.put('/tasks/:taskId', async (req, res) => {
     res.redirect('/')
 })
 
+// DELETE: /tasks/:taskId
+app.delete('/tasks/:taskId', async (req, res) => {
+    await Task.findByIdAndDelete(req.params.taskId)
+    res.redirect('/')
+})
+
  // Connect port
 app.listen(3000, () => {
     console.log('server is running at Port 3000')
