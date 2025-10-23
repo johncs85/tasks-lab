@@ -29,18 +29,19 @@ app.get('/', async (req, res) => {
     res.render('tasks/index.ejs', { tasks: allTasks })
 })
 
-//  Get: /tasks
+//  GET: /tasks
 app.get('/tasks', async (req, res) => {
     const allTasks = await Task.find()
     console.log("ALl Tasks: ", allTasks)
     res.render('tasks/index.ejs', { tasks: allTasks })
 })
 
-// Get: /tasks/new
+// GET: /tasks/new
 app.get('/tasks/new', (req, res) => {
     res.render('tasks/new.ejs')
 })
 
+// POST: /tasks
 app.post('/tasks', async (req, res) => {
     if(req.body.completed === 'on') {
         req.body.completed = true
@@ -50,6 +51,13 @@ app.post('/tasks', async (req, res) => {
 
     await Task.create(req.body)
     res.redirect('/')
+})
+
+// GET: /tasks/:taskId
+app.get('/tasks/:taskId', async (req, res) => {
+    const foundTask = await Task.findById(req.params.taskId)
+    console.log("found Task: ", foundTask)
+    res.render('tasks/show.ejs', { task: foundTask})
 })
 
  // Connect port

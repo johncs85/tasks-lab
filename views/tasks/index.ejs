@@ -2,7 +2,7 @@
 <h1>All Tasks</h1>
 <ul>
     <% tasks.forEach(task => { %>
-        <li><a href="#"><%= task.title %></a> <span><%= task.completed %></span></li>
+        <li><a href="/tasks/<%= task._id %>"><%= task.title %></a> <span><%= task.completed ? "Completed" : "Incomplete" %></span></li>
     <% }) %>
 </ul>
 </body>
